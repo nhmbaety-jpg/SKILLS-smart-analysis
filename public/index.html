@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="SKILLS 智慧資料分析平台，支援 PDF、Word、Excel 與 TXT 文件 AI 分析。">
+<title>SKILLS｜智慧資料分析平台</title>
+<style>
+:root{font-family:system-ui,-apple-system,"Noto Sans TC",sans-serif;color:#17283d;background:#f3f6fa}
+*{box-sizing:border-box}body{margin:0}.wrap{max-width:960px;margin:auto;padding:24px 16px 60px}
+.hero{background:linear-gradient(120deg,#142b49,#1765a6);color:white;padding:28px;border-radius:18px;margin-bottom:18px}
+.brand{font-size:26px;font-weight:850;letter-spacing:2px}.sub{font-size:11px;letter-spacing:1.5px;color:#c6e2ff}
+h1{font-size:24px;margin:18px 0 6px}.muted{color:#66768a;font-size:13px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:16px}
+.stat,.card{background:white;border:1px solid #e1e8f0;border-radius:14px;padding:16px}
+.stat{text-align:center}.stat b{display:block;font-size:23px}.stat span{font-size:12px;color:#718096}
+.card{margin-bottom:15px}.card h2{font-size:17px;margin:0 0 14px}
+.drop{border:2px dashed #b9c9dc;border-radius:12px;padding:28px 12px;text-align:center;cursor:pointer;background:#f8fbff}
+.drop.over{border-color:#287bc4;background:#edf6ff}.drop strong{display:block;margin:8px}
+button,select,input,textarea{font:inherit}button{border:0;border-radius:9px;padding:11px 15px;cursor:pointer;font-weight:650}
+.primary{background:#2169b4;color:white}.secondary{background:#edf2f7;color:#26384d;border:1px solid #dce5ef}
+button:disabled{opacity:.45;cursor:not-allowed}.row{display:flex;gap:9px;flex-wrap:wrap;margin-top:12px}
+input[type=file]{display:none}select,input[type=url],textarea{width:100%;padding:11px;border:1px solid #d6e0eb;border-radius:9px;background:white;color:#17283d}
+label{font-size:13px;font-weight:650;display:block;margin:12px 0 7px}
+.file{display:flex;justify-content:space-between;gap:10px;padding:9px;background:#f4f7fa;border-radius:8px;margin-top:7px;font-size:13px;overflow-wrap:anywhere}
+.tag{font-size:11px;background:#edf5ff;color:#1b5b9a;border-radius:30px;padding:5px 9px}
+.result{white-space:pre-wrap;line-height:1.8;font-size:14px;overflow-wrap:anywhere}
+.resultbox{border:1px solid #e2e9f0;border-radius:10px;padding:14px;margin:10px 0}
+.resultbox h3{font-size:14px;margin:0 0 8px}.hidden{display:none!important}
+.note{font-size:12px;color:#65758a;line-height:1.7;background:#f3f6fa;padding:12px;border-radius:9px;margin-top:12px}
+.error{background:#fff0f0;color:#a52b2b;padding:12px;border-radius:9px;font-size:13px}
+#busy{font-size:13px;color:#2468ad;margin-top:12px}
+footer{text-align:center;color:#8090a3;font-size:11px;margin-top:24px}
+@media(max-width:600px){.wrap{padding:14px 11px 40px}.hero{padding:22px}.grid{gap:7px}.stat,.card{padding:12px}.stat b{font-size:20px}}
+</style>
+</head>
+<body><main class="wrap">
+<header class="hero"><div class="brand">✦ SKILLS</div><div class="sub">SMART KNOWLEDGE & INTELLIGENT LEARNING SYSTEM</div><h1>智慧資料分析中心</h1><div style="color:#d5e9ff;font-size:13px">上傳文件，快速掌握內容、核心重點與重要資訊。</div></header>
+<div class="grid"><div class="stat"><b id="nfiles">0</b><span>已選擇檔案</span></div><div class="stat"><b id="nchars">0</b><span>擷取文字字數</span></div><div class="stat"><b id="state">待上傳</b><span>分析狀態</span></div></div>
+<section class="card"><h2>01｜匯入分析資料</h2><div class="drop" id="drop"><div style="font-size:30px">☁️</div><strong>點擊選擇檔案或拖曳至此</strong><span class="muted">PDF、Word（DOCX）、Excel（XLSX／XLS）、TXT；最多 10 個檔案</span><input id="files" type="file" accept=".pdf,.docx,.xlsx,.xls,.txt" multiple></div><div id="filelist"></div><div class="row"><button class="secondary" id="clear">清除檔案</button></div></section>
+<section class="card"><h2>02｜AI 分析設定</h2><label for="mode">分析模式</label><select id="mode"><option value="comprehensive">完整智慧分析（推薦）</option><option value="summary">內容摘要與重點整理</option><option value="investigation">案件偵查與調查分析</option><option value="academic">學習及學術報告分析</option><option value="meeting">會議紀錄與工作事項</option></select><label for="instruction">額外分析需求（選填）</label><textarea id="instruction" rows="3" placeholder="例如：請特別整理案件偵查手法、遭遇的困難及突破方法。"></textarea><div class="note">AI 分析由網站伺服器安全呼叫。使用者不需要輸入 API 金鑰。</div><div class="row"><button class="primary" id="analyze" disabled>✦ 開始 AI 智慧分析</button></div><div id="busy" class="hidden">正在讀取文件並進行 AI 分析，請稍候……</div><div id="error" class="error hidden"></div></section>
+<section class="card"><h2>03｜分析結果 <span class="tag" id="badge">尚無結果</span></h2><div id="empty" class="muted" style="text-align:center;padding:28px">📊<br>分析完成後，報告會顯示在這裡。</div><div id="results" class="hidden"><div class="resultbox"><h3>📌 一、內容摘要</h3><div id="summary" class="result"></div></div><div class="resultbox"><h3>🎯 二、核心重點</h3><div id="points" class="result"></div></div><div class="resultbox"><h3>🔑 三、關鍵字及重要資訊</h3><div id="keywords" class="result"></div></div><div class="resultbox"><h3>🔍 四、問題及深入分析</h3><div id="analysis" class="result"></div></div><div class="resultbox"><h3>💡 五、結論及建議</h3><div id="conclusion" class="result"></div></div><div class="row"><button class="secondary" id="copy">複製報告</button><button class="primary" id="download">下載 TXT 報告</button></div></div></section>
+<section class="card"><h2>使用及隱私提醒</h2><div class="muted" style="line-height:1.8">本網站會將使用者上傳的文件內容傳送至 AI 服務進行分析。請勿上傳機密、個人敏感資料或未經授權的偵查資料。伺服器採記憶體暫存檔案，不建立使用者文件資料庫；仍應依部署環境及 AI 服務商的資料政策評估風險。</div></section>
+<footer>SKILLS SMART ANALYSIS SYSTEM</footer></main>
+<script>
+const $=id=>document.getElementById(id);let selected=[],lastReport=null;
+function showError(s){$('error').textContent=s;$('error').classList.toggle('hidden',!s)}
+function update(){ $('nfiles').textContent=selected.length;$('analyze').disabled=!selected.length; $('filelist').replaceChildren();selected.forEach((f,i)=>{let d=document.createElement('div');d.className='file';let s=document.createElement('span');s.textContent=`📄 ${f.name} (${(f.size/1024).toFixed(1)} KB)`;let b=document.createElement('button');b.textContent='移除';b.className='secondary';b.onclick=()=>{selected.splice(i,1);update()};d.append(s,b);$('filelist').append(d)})}
+function add(fs){for(let f of fs){if(!/\.(pdf|docx|xlsx|xls|txt)$/i.test(f.name)){showError('不支援的檔案：'+f.name);continue}if(f.size>15*1024*1024){showError('單一檔案不可超過 15 MB：'+f.name);continue}if(selected.length>=10){showError('最多上傳 10 個檔案');break}if(!selected.some(x=>x.name===f.name&&x.size===f.size))selected.push(f)}update()}
+$('drop').onclick=()=>$('files').click();$('files').onchange=e=>{add(e.target.files);e.target.value=''};
+$('drop').ondragover=e=>{e.preventDefault();$('drop').classList.add('over')};$('drop').ondragleave=()=>$('drop').classList.remove('over');$('drop').ondrop=e=>{e.preventDefault();$('drop').classList.remove('over');add(e.dataTransfer.files)};
+$('clear').onclick=()=>{selected=[];update();$('nchars').textContent='0';$('state').textContent='待上傳';showError('')};
+$('analyze').onclick=async()=>{showError('');if(!selected.length)return;let fd=new FormData();selected.forEach(f=>fd.append('files',f));fd.append('mode',$('mode').value);fd.append('instruction',$('instruction').value);$('analyze').disabled=true;$('busy').classList.remove('hidden');$('state').textContent='分析中';try{let r=await fetch('/api/analyze',{method:'POST',body:fd});let data=await r.json();if(!r.ok)throw Error(data.error||'分析服務發生錯誤');lastReport=data.result;$('summary').textContent=lastReport.summary||'';$('points').textContent=lastReport.key_points||'';$('keywords').textContent=lastReport.keywords||'';$('analysis').textContent=lastReport.analysis||'';$('conclusion').textContent=lastReport.conclusion||'';$('results').classList.remove('hidden');$('empty').classList.add('hidden');$('badge').textContent='AI 分析完成';$('state').textContent='已完成';$('nchars').textContent='已完成 '+selected.length+' 份文件'}catch(e){showError(e.message);$('state').textContent='失敗'}finally{$('busy').classList.add('hidden');$('analyze').disabled=!selected.length}};
+function full(){return `SKILLS 智慧資料分析報告\n\n一、內容摘要\n${lastReport.summary}\n\n二、核心重點\n${lastReport.key_points}\n\n三、關鍵字及重要資訊\n${lastReport.keywords}\n\n四、問題及深入分析\n${lastReport.analysis}\n\n五、結論及建議\n${lastReport.conclusion}`}
+$('copy').onclick=async()=>{try{await navigator.clipboard.writeText(full());$('copy').textContent='已複製'}catch(e){showError('複製失敗，請改用下載報告。')};
+$('download').onclick=()=>{let a=document.createElement('a'),u=URL.createObjectURL(new Blob(['\ufeff'+full()],{type:'text/plain;charset=utf-8'}));a.href=u;a.download='SKILLS_AI分析報告.txt';a.click();URL.revokeObjectURL(u)};
+update();
+</script></body></html>
